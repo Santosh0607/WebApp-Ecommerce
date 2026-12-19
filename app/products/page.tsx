@@ -161,6 +161,13 @@ export default function ProductsPage() {
     )
   }
 
+  const resetFilters = () => {
+    setSearchQuery('')
+    setSelectedCategory('all')
+    setSelectedColors([])
+    setPriceRange([0, 2000])
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -422,7 +429,14 @@ export default function ProductsPage() {
                 <div className="text-center py-12">
                   <FiFilter className="mx-auto h-12 w-12 text-gray-400 mb-4" />
                   <h3 className="text-lg font-medium text-gray-900 mb-2">No products found</h3>
-                  <p className="text-gray-600">Try adjusting your filters or search terms</p>
+                  <p className="text-gray-600 mb-6">Try adjusting your filters or search terms</p>
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-primary-600 text-white text-sm font-medium hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors"
+                  >
+                    Reset filters
+                  </button>
                 </div>
               )}
             </div>
