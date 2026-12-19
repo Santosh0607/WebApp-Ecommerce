@@ -8,6 +8,7 @@ import toast from 'react-hot-toast'
 import { useCart } from '../context/CartContext'
 import { useRouter } from 'next/navigation'
 import html2canvas from 'html2canvas'
+import { copyShareLink } from '../lib/share-link.mjs'
 
 const tshirtTypes = [
   { id: 'round-neck', name: 'Round Neck', price: 499 },
@@ -239,10 +240,18 @@ export default function DesignStudio() {
   }
 
   // Share design
-  const shareDesign = () => {
+  // The link only reopens the editor; artwork stays on this device.
+  const shareDesign = async () => {
     const shareUrl = window.location.href
-    navigator.clipboard.writeText(shareUrl)
-    toast.success('Share link copied to clipboard!')
+    const result = await copyShareLink(shareUrl, navigator.clipboard)
+    if (result === 'copied') {
+      toast.success('Editor link copied. It opens the editor without your artwork.')
+      return
+    }
+    window.prompt(
+      'Copying is blocked in this browser. Copy the editor link below. It opens the editor without your artwork.',
+      shareUrl
+    )
   }
 
   // Add to cart
