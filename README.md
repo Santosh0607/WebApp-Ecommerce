@@ -15,7 +15,6 @@ is also welcome if you don't have a fix yet.
 | Area | Try this task | Start in |
 | --- | --- | --- |
 | Accessibility | [Keyboard-friendly mobile menu](https://github.com/Santosh0607/WebApp-Ecommerce/issues/6) | `app/components/Header.tsx` |
-| React state | [Reset filters after an empty search](https://github.com/Santosh0607/WebApp-Ecommerce/issues/7) | `app/products/page.tsx` |
 | Images | [Cart thumbnail fallback](https://github.com/Santosh0607/WebApp-Ecommerce/issues/3) | `app/cart/page.tsx` |
 | Browser APIs | [Handle clipboard failures](https://github.com/Santosh0607/WebApp-Ecommerce/issues/8) | `app/design/DesignStudio.tsx` |
 | Product variants | [Choose shirt sizes](https://github.com/Santosh0607/WebApp-Ecommerce/issues/2) | `app/products/page.tsx` |
