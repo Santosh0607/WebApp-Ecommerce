@@ -16,7 +16,7 @@ is also welcome if you don't have a fix yet.
 | --- | --- | --- |
 | Accessibility | [Keyboard and touch controls for gallery cards](https://github.com/Santosh0607/WebApp-Ecommerce/issues/12) | `app/gallery/page.tsx` |
 | Images | [Cart thumbnail fallback](https://github.com/Santosh0607/WebApp-Ecommerce/issues/3) | `app/cart/page.tsx` |
-| Browser APIs | [Handle clipboard failures](https://github.com/Santosh0607/WebApp-Ecommerce/issues/8) | `app/design/DesignStudio.tsx` |
+| Browser APIs | [Recover from unreadable artwork](https://github.com/Santosh0607/WebApp-Ecommerce/issues/15) | `app/design/DesignStudio.tsx` |
 | Product variants | [Choose shirt sizes](https://github.com/Santosh0607/WebApp-Ecommerce/issues/2) | `app/products/page.tsx` |
 | Routing | [Carry a product into the editor](https://github.com/Santosh0607/WebApp-Ecommerce/issues/4) | `app/design/DesignStudio.tsx` |
 | Interaction design | [Accessible wishlist](https://github.com/Santosh0607/WebApp-Ecommerce/issues/5) | `app/products/page.tsx` |
