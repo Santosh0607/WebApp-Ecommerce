@@ -11,6 +11,21 @@ discuss the scope before writing code.
 4. Open a pull request with the problem, what changed, and how you tested it.
    Include a screenshot for a visual change, with personal details removed.
 
+## First-time pull request checks
+
+If checks on your fork pull request are waiting for approval, you don't need
+to push another commit to start them. A maintainer will review the changes first.
+Include the result of `npm test` in your pull request and note any checks
+you couldn't run.
+
+For maintainers: Review **Files changed**, especially workflow and dependency
+changes, before approving Actions to run. If the changes are safe and GitHub
+asks for approval, select **Approve workflows to run** in the pull request's
+merge status panel. Wait for both the cart tests and the app build before
+merging. Keep the existing fork approval requirement in place.
+
+[GitHub guide: Approve workflow runs from public forks](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks)
+
 ## First frontend change without a database
 
 The product list in `app/products/page.tsx` uses sample data. You can work on
