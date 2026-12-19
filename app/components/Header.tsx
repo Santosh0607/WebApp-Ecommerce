@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiShoppingCart, FiUser, FiMenu, FiX, FiSearch } from 'react-icons/fi'
@@ -10,7 +10,7 @@ import Logo from './Logo'
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)   ; const mobileMenuButtonRef = useRef<HTMLButtonElement>(null)
   const { totalItems } = useCart()
   const { user, isAuthenticated } = useAuth()
 
@@ -20,7 +20,7 @@ export default function Header() {
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, []); useEffect(() => { if (!isMobileMenuOpen) return; const handleKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') { setIsMobileMenuOpen(false); mobileMenuButtonRef.current?.focus(); } }; document.addEventListener('keydown', handleKeyDown); return () => document.removeEventListener('keydown', handleKeyDown); }, [isMobileMenuOpen]);
 
   return (
     <header
@@ -116,7 +116,7 @@ export default function Header() {
 
             {/* Mobile Menu Button */}
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              ref={mobileMenuButtonRef}               type="button"               aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}               aria-expanded={isMobileMenuOpen}               aria-controls="mobile-navigation"               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="md:hidden p-2 hover:bg-gray-100 rounded-full transition-colors"
             >
               {isMobileMenuOpen ? (
@@ -136,7 +136,7 @@ export default function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-gray-200"
+            id="mobile-navigation"             className="md:hidden bg-white border-t border-gray-200"
           >
             <div className="container mx-auto px-4 py-4">
               <div className="flex flex-col space-y-4">
