@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const PHOTOROOM_API_KEY = process.env.PHOTOROOM_API_KEY || 'sandbox_sk_pr_c05fdbfe2911e9085fecae4d9f0d56e98d22f326';
+const PHOTOROOM_API_KEY = process.env.PHOTOROOM_API_KEY?.trim();
 const PHOTOROOM_API_URL = 'https://sdk.photoroom.com/v1/segment';
 
 export async function POST(request: NextRequest) {
+  if (!PHOTOROOM_API_KEY) {
+    return NextResponse.json({ error: 'Background removal is not configured.' }, { status: 503 });
+  }
   try {
     const formData = await request.formData();
     const imageFile = formData.get('image') as File;
@@ -30,8 +33,7 @@ export async function POST(request: NextRequest) {
 
     if (!response.ok) {
       console.error('PhotoRoom API error:', response.status, response.statusText);
-      const errorText = await response.text();
-      console.error('PhotoRoom error response:', errorText);
+
       
       return NextResponse.json(
         { error: 'Failed to remove background. Please check your API key or try again.' },

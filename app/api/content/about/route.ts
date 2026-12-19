@@ -69,3 +69,5 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ error: 'Failed to update about content' }, { status: 500 });
   }
 } 
+
+export const dynamic = 'force-dynamic'

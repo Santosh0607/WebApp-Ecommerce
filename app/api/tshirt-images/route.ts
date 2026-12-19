@@ -22,3 +22,5 @@ export async function GET() {
     return NextResponse.json({ error: 'Failed to fetch t-shirt images' }, { status: 500 });
   }
 } 
+
+export const dynamic = 'force-dynamic'

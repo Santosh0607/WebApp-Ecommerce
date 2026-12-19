@@ -1,53 +1,35 @@
-# SS Garment - Custom T-Shirt E-commerce Platform
+# SS Garment · Custom T-shirt storefront
 
-A comprehensive e-commerce platform for custom T-shirt design, built with Next.js 14, Prisma, and Supabase.
+Explore a Next.js storefront for custom apparel. Browse sample products at
+`/products`, work on artwork at `/design`, and review sizes, colors and quantities
+at `/cart`. This is a development project. The checkout button is a placeholder.
+Do not use the demo to take payments or collect real customer data.
 
-## 🌟 Live Demo
+## Run the cart tests
 
-🔥 **[View Live Demo][(https://your-deployment-url.vercel.app](https://web-app-ecommerce-pi.vercel.app/))** - *Coming Soon*
+With Node.js 24 and npm, run these commands from a terminal.
+No database, credentials or dependency installation is needed for this suite.
 
-## 🌟 Features
+```sh
+git clone https://github.com/Santosh0607/WebApp-Ecommerce.git
+cd WebApp-Ecommerce
+npm test
+```
 
-### Customer Features
-- **Custom T-Shirt Design Studio**: Fabric.js powered design canvas
-- **AI Background Removal**: PhotoRoom API integration for professional designs
-- **Real-time T-Shirt Preview**: See your design on actual product images
-- **Multiple T-Shirt Types**: Round neck, V-neck, Polo shirts
-- **Color & Size Selection**: Wide variety of colors and sizes
-- **Shopping Cart**: Add to cart, quantity management, GST calculation
-- **User Authentication**: Login/register system with session management
-- **Order Tracking**: Complete order management system
+The tests exercise browser storage helpers, including corrupted carts and failed
+writes. They do not exercise the React interface or server routes.
 
-### Admin Features
-- **Real-time Dashboard**: Live analytics and statistics from database
-- **User Management**: View, edit, delete user accounts
-- **Content Management**: Edit hero section, site settings, about page
-- **Order Management**: Track and manage customer orders
-- **T-Shirt Image Management**: Upload and manage product images
-- **Analytics Tracking**: Comprehensive user activity tracking
+## Run the development app
 
-### Technical Features
-- **Database-Driven**: All content managed through Supabase PostgreSQL
-- **Real-time Analytics**: Automatic data collection and reporting
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Modern UI/UX**: Framer Motion animations and beautiful interface
-- **Nepal-Focused**: Local currency (NPR), address, and cultural elements
+1. Copy `.env.example` to `.env`. Use only a disposable development database.
+2. Set DATABASE_URL and DIRECT_URL for PostgreSQL. Use the Supabase settings
+   from your own development project. Image background removal requires a
+   PhotoRoom key. Keep private values out of NEXT_PUBLIC_ variables.
+3. Run `npm ci` to install the locked dependencies and generate the Prisma client.
+4. Verify both URLs point to your empty development database before running
+   `npx prisma db push`. Stop if Prisma warns about data loss.
+5. Run `npm run dev` and open http://localhost:3000/products.
+6. Check a production build locally with `npm run build`.
 
-## 🚀 Technology Stack
-
-- **Frontend**: Next.js 14, React 18, TypeScript
-- **Database**: Supabase (PostgreSQL), Prisma ORM
-- **Styling**: Tailwind CSS, Framer Motion
-- **Design Canvas**: Fabric.js
-- **Image Processing**: PhotoRoom API
-- **State Management**: React Context API
-- **Notifications**: React Hot Toast
-- **Icons**: React Icons (Feather)
-
-## 📋 Prerequisites
-
-- Node.js 18 or higher
-- npm or yarn
-- Supabase account
-- PhotoRoom API key (for background removal)
-
+See [Contributing](CONTRIBUTING.md) for manual checks and
+[Security](SECURITY.md) for private reporting. Code license: [MIT](LICENSE).

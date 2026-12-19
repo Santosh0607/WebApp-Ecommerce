@@ -1,6 +1,7 @@
 'use client'
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
+import { readCart, saveCart } from '../lib/cart-storage.mjs'
 import toast from 'react-hot-toast'
 
 interface CartItem {
@@ -45,22 +46,30 @@ export const useCart = () => {
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [items, setItems] = useState<CartItem[]>([])
 
-  // Load cart from localStorage on mount
+  const [hydrated, setHydrated] = useState(false)
+  const initial = React.useRef<CartItem[] | null>(null)
+
   useEffect(() => {
-    const savedCart = localStorage.getItem('ss_garment_cart')
-    if (savedCart) {
-      try {
-        setItems(JSON.parse(savedCart))
-      } catch (error) {
-        console.error('Error loading cart:', error)
-      }
+    const saved = readCart(() => window.localStorage)
+    if (saved === null) {
+      toast.error('Saved cart unavailable. Check your cart before continuing.', { id: 'cart-read' })
+    } else {
+      initial.current = saved
+      setItems(saved)
     }
+    setHydrated(true)
   }, [])
 
-  // Save cart to localStorage whenever items change
   useEffect(() => {
-    localStorage.setItem('ss_garment_cart', JSON.stringify(items))
-  }, [items])
+    if (!hydrated || initial.current === items) return
+    // A failed read leaves the initial empty state untouched until the user edits.
+    if (initial.current === null && items.length === 0) return
+    if (saveCart(() => window.localStorage, items)) {
+      initial.current = items
+    } else {
+      toast.error('Cart changes could not be saved on this device.', { id: 'cart-write' })
+    }
+  }, [hydrated, items])
 
   const addToCart = (newItem: Omit<CartItem, 'id'>) => {
     const existingItem = items.find(

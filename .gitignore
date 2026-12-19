@@ -53,3 +53,6 @@ Thumbs.db
 .AppleDouble
 .LSOverride
 node_modules
+
+.env.*
+!.env.example
