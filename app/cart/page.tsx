@@ -90,6 +90,7 @@ export default function CartPage() {
                   {/* Quantity Controls */}
                   <div className="flex items-center gap-2">
                     <button
+                      aria-label={`Decrease quantity of ${item.name}, ${item.size}, ${item.color}`}
                       onClick={() => updateQuantity(item.id, item.quantity - 1)}
                       className="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
                     >
@@ -97,6 +98,7 @@ export default function CartPage() {
                     </button>
                     <span className="w-8 text-center font-medium">{item.quantity}</span>
                     <button
+                      aria-label={`Increase quantity of ${item.name}, ${item.size}, ${item.color}`}
                       onClick={() => updateQuantity(item.id, item.quantity + 1)}
                       className="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
                     >
@@ -106,6 +108,7 @@ export default function CartPage() {
 
                   {/* Remove Button */}
                   <button
+                    aria-label={`Remove ${item.name}, ${item.size}, ${item.color}`}
                     onClick={() => removeFromCart(item.id)}
                     className="text-red-600 hover:text-red-700 transition-colors"
                   >
