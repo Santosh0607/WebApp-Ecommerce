@@ -11,6 +11,28 @@ discuss the scope before writing code.
 4. Open a pull request with the problem, what changed, and how you tested it.
    Include a screenshot for a visual change, with personal details removed.
 
+## First frontend change without a database
+
+The product list in `app/products/page.tsx` uses sample data. You can work on
+the catalog filters or the mobile menu without a Supabase account, production
+credentials, or a database migration. Use Node.js 22 and npm in a fresh clone of your fork.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npx --no-install prisma generate
+npm test
+npm run dev
+```
+
+Open http://localhost:3000/products. For a filter test, search for
+`Classic Crew Neck`, then `no-such-shirt`. Check the count and whether the
+empty state helps you return to the catalog. For the menu, switch to a phone
+viewport and try navigating with Tab, Enter and Escape.
+
+This setup requires internet access for dependencies and fonts. It does not
+configure payments, background removal or database-backed pages. Never use
+real passwords with the demo login.
+
 ## Manual cart checks
 
 - Add a catalog product, reload the page and verify its quantity and total.
