@@ -12,7 +12,7 @@ Start with one problem you can reproduce. Check that the issue is still open and
 
 ### Run the storefront without a database
 
-[Fork the repository](https://github.com/Santosh0607/WebApp-Ecommerce/fork), clone your fork, then run these commands in its root with Node.js 22 and npm. Internet access is needed for dependencies and fonts.
+[Fork the repository](https://github.com/Santosh0607/WebApp-Ecommerce/fork), clone your fork, then run these commands in its root with Node.js 22 and npm. Internet access is needed for initial dependency installation. Inter and Poppins are bundled from the locked npm packages; the app does not request them from Google Fonts.
 
 ```sh
 git switch -c fix/my-change

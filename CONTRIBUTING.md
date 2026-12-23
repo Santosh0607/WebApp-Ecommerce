@@ -44,7 +44,8 @@ Open http://localhost:3000/products. For a filter test, search for
 empty state helps you return to the catalog. For the menu, switch to a phone
 viewport and try navigating with Tab, Enter and Escape.
 
-This setup requires internet access for dependencies and fonts. It does not
+This setup needs internet access to install dependencies. Font files are then served
+by the app itself, without a Google Fonts connection. It does not
 configure payments, background removal or database-backed pages. Never use
 real passwords with the demo login.
 
