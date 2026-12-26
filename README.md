@@ -6,7 +6,7 @@ The catalog is sample data and checkout does not place real orders. Do not enter
 
 ## Run it locally
 
-If you just want to look around, clone the repository. Use Node.js 22 and npm. Internet access is needed to download dependencies and fonts.
+If you just want to look around, clone the repository. Use Node.js 22 and npm. Internet access is needed to install dependencies. The app serves its fonts locally.
 
 ```sh
 git clone https://github.com/Santosh0607/WebApp-Ecommerce.git
