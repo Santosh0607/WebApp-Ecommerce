@@ -42,7 +42,7 @@ You do not need this for the frontend examples below.
 
 ## Contributing
 
-[Good first issues](https://github.com/Santosh0607/WebApp-Ecommerce/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [All open issues](https://github.com/Santosh0607/WebApp-Ecommerce/issues?q=is%3Aissue+is%3Aopen) · [Pull requests](https://github.com/Santosh0607/WebApp-Ecommerce/pulls) · [Contribution guide](CONTRIBUTING.md)
+[Unassigned first issues without a linked PR](https://github.com/Santosh0607/WebApp-Ecommerce/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee+-linked%3Apr) · [All open issues](https://github.com/Santosh0607/WebApp-Ecommerce/issues?q=is%3Aissue+is%3Aopen) · [Pull requests](https://github.com/Santosh0607/WebApp-Ecommerce/pulls) · [Contribution guide](CONTRIBUTING.md)
 
 If you are new here, try reproducing one small problem first. Check the issue's current status, comments and pull requests before starting and leave a short note about your approach. [Fork the repository](https://github.com/Santosh0607/WebApp-Ecommerce/fork), clone your fork, and make a branch for your change:
 
